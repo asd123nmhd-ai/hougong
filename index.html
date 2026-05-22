@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>后宫系统</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<header>⚜ 后宫系统 ⚜</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('hougong',this)">后宫妃子</div>
+  <div class="tab" onclick="switchTab('cengji',this)">后宫层级</div>
+  <div class="tab" onclick="switchTab('lenggong',this)">冷宫</div>
+  <div class="tab" onclick="switchTab('riji',this)">日志</div>
+</div>
+
+<div id="hougong" class="page active">
+  <div class="add-bar">
+    <input id="new-name" placeholder="输入新妃子名字..." />
+    <button onclick="addWife()">纳入后宫</button>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+    <div class="count-bar" id="hougong-count" style="margin-bottom:0"></div>
+    <button class="sort-btn" onclick="toggleSort()">魅力 <span id="sort-icon">↓高到低</span></button>
+  </div>
+  <div id="hougong-list"></div>
+</div>
+
+<div id="cengji" class="page">
+  <div class="count-bar" id="cengji-count"></div>
+  <div id="cengji-list"></div>
+</div>
+
+<div id="lenggong" class="page">
+  <div class="count-bar" id="lenggong-count"></div>
+  <div id="lenggong-list"></div>
+</div>
+
+<div id="riji" class="page">
+  <input class="search-box" placeholder="搜索日志..." id="log-search" oninput="filterLogs()">
+  <div id="log-list"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
